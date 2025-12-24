@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🤖 Roblox Script AI by RayHub Join Now!! https://discord.gg/ztgnXsaFsu</title>
+
+<style>
+body {
+    background: #0b0f1a;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #12182b;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+h1 {
+    text-align: center;
+    color: #4cffd7;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    background: #1a2140;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    resize: none;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #4cffd7;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #3bd9b8;
+}
+
+.output {
+    margin-top: 20px;
+    background: #0b1020;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 14px;
+    height: 300px;
+    overflow-y: auto;
+    white-space: pre;
+}
+
+.status {
+    margin-top: 10px;
+    text-align: center;
+    color: #ffd966;
+    font-size: 14px;
+}
+
+.spinner {
+    border: 4px solid #2a2f45;
+    border-top: 4px solid #4cffd7;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.copy {
+    background: #2a2f45;
+}
+
+.copy:hover {
+    background: #3b4160;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>🤖 Roblox Script AI by RayHub Join Now!! https://discord.gg/ztgnXsaFsu </h1>
+
+    <textarea id="prompt" placeholder="Create a Roblox executor fly script with keybind F and smooth movement"></textarea>
+    <button onclick="generate()">Generate Script</button>
+
+    <div class="spinner" id="spinner"></div>
+    <div class="status" id="status"></div>
+
+    <div class="output" id="output"></div>
+    <button class="copy" onclick="copyScript()">📋 Copy Script</button>
+</div>
+
+<script>
+const OPENAI_KEY = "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"; // ⚠️ PRIVATE USE ONLY
+
+async function generate() {
+    const prompt = document.getElementById("prompt").value;
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
+    const spinner = document.getElementById("spinner");
+
+    output.textContent = "";
+    status.textContent = "Generating script...";
+    spinner.style.display = "block";
+
+    try {
+        const response = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + OPENAI_KEY
+            },
+            body: JSON.stringify({
+                model: "gpt-4.1-mini",
+                messages: [
+                    {
+                        role: "system",
+                        content:
+"You are an expert Roblox Lua developer. You MUST generate a COMPLETE, fully working Roblox Lua EXECUTOR script. The programming language MUST be Lua. The script must be ready to paste into Roblox executors. Do NOT include explanations, markdown, titles, or comments. Respond ONLY with raw Lua code."
+                    },
+                    {
+                        role: "user",
+                        content: prompt
+                    }
+                ],
+                temperature: 0.15
+            })
+        });
+
+        const data = await response.json();
+        spinner.style.display = "none";
+        status.textContent = "Writing script...";
+        typeText(data.choices[0].message.content, output, status);
+
+    } catch (e) {
+        spinner.style.display = "none";
+        status.textContent = "Error generating script.";
+    }
+}
+
+function typeText(text, element, status) {
+    let i = 0;
+    const speed = 6;
+
+    function type() {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            element.scrollTop = element.scrollHeight;
+            i++;
+            setTimeout(type, speed);
+        } else {
+            status.textContent = "Done ✔";
+        }
+    }
+    type();
+}
+
+function copyScript() {
+    navigator.clipboard.writeText(
+        document.getElementById("output").textContent
+    );
+    alert("script copied!");
+}
+</script>
+</body>
+</html>
